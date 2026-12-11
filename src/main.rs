@@ -1,8 +1,8 @@
 mod crawler;
 
-fn main() {
-    println!("Programm Running");
+#[tokio::main]
+async fn main() {
 
-    use crawler::fetcher;
-    fetcher::fetch("https://example.com");
+    let fetch_result = crawler::fetcher::load_text("https://example.com").await;
+    println!("Fetched text: {:?}", fetch_result);
 }
