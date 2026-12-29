@@ -1,6 +1,6 @@
 ---
 name: ferrous-search
-description: Research public web pages with ferrous_scrape. Use when finding job listings, reading articles, or compiling sourced information from linked sites. Requires a search provider or starting URLs for discovery.
+description: Research public web pages with ferrous_scrape. Use the agent's available web search to discover sites when the user has not provided starting URLs.
 ---
 
 # Ferrous Search
@@ -9,9 +9,9 @@ Use `ferrous_scrape` to retrieve and compare relevant public pages. Keep source 
 
 ## Discover and retrieve
 
-1. Identify the user's criteria and starting URLs. If URLs are missing, use an available web search tool to discover candidates. If no search tool is available, ask for starting URLs or explain the discovery limit.
+1. Identify the user's goal, criteria and any explicitly supplied starting URLs. If the user has not specified sites or URLs, use your own available web search tool to discover relevant public pages. Search for the topic using the user's criteria, refine queries if needed, and collect candidate titles, URLs and snippets. Deduplicate URLs and prioritize relevant primary sources. If no web search tool is available, ask for starting URLs or explain the discovery limit. If the user specifies sources or limits the search scope, respect that scope.
 2. Check that `ferrous_scrape` is on PATH. The repository README contains installation instructions. Use `ferrous_scrape tool-schema` for the current request schema.
-3. Retrieve pages through `ferrous_scrape tool`, sending one JSON object per line. Start with depth zero for a known page. Use a small depth and page limit for relevant same-origin links. The tool permits up to depth 2 and 20 pages per request.
+3. Retrieve promising discovered URLs or user-provided pages through `ferrous_scrape tool`, sending one JSON object per line. Start with depth zero for a known page. Use a small depth and page limit for relevant same-origin links. The tool permits up to depth 2 and 20 pages per request. Use separate requests for relevant pages on different origins. Verify search snippets against retrieved content before using them as evidence.
 4. Inspect `result.records`, `result.failures`, `result.summary` and `result.truncated`. A successful process exit can still contain page failures. Follow promising links with separate requests when broad crawling would include unrelated pages.
 
 For example, send a request from a shell with
