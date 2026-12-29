@@ -1,0 +1,29 @@
+start_urls:
+  - https://example.com/
+scope:
+  allowed_paths: []
+  allowed_redirect_origins: []
+  max_depth: 2
+  max_pages: 50
+  allow_private: false
+crawler:
+  timeout_secs: 15
+  user_agent: FerrousScrape/0.1
+  max_body_bytes: 8388608
+  delay_ms: 500
+  concurrency: 1
+  max_retries: 0
+  retry_backoff_ms: 500
+extraction:
+  automatic: true
+  selectors:
+    primary_headings:
+      selector: h1
+      multiple: true
+processing:
+  normalize_whitespace: true
+  remove_empty_values: false
+output:
+  format: ndjson
+  path: null
+  columns: []

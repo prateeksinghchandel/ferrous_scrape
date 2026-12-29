@@ -1,1 +1,33 @@
-/target
+# Rust build artifacts
+/target/
+*.rs.bk
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.aws/
+
+# Generated scrape output and checkpoints
+/output/
+/crawl-output/
+/checkpoints/
+
+# Test coverage and profiling
+/coverage/
+/tarpaulin-report.html
+*.profraw
+*.profdata
+lcov.info
+
+# Local editor and operating system files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
